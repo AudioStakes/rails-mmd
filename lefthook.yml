@@ -83,7 +83,9 @@ pre-commit:
       priority: 7
       glob:
         - ".ruby-version"
-      run: ruby -v && bundle exec exe/rails-mmd --version
+        - "Gemfile"
+        - "Gemfile.lock"
+      run: ruby -v && bundle exec ruby-lsp --version && bundle exec exe/rails-mmd --version
 
     rubocop-rspec-coverage-config:
       priority: 8

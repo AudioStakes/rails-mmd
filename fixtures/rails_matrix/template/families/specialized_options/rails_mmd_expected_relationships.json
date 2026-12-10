@@ -1,0 +1,29 @@
+[
+  {
+    "relationship_id": "relationships/p205_authorships/publication_id/p205_publications/id",
+    "owner_safe_token": "P205_AUTHORSHIP",
+    "target_safe_token": "P205_PUBLICATION",
+    "label": "publication",
+    "owner_cardinality": "0..many",
+    "target_cardinality": "0..1",
+    "metadata": null
+  },
+  {
+    "relationship_id": "relationships/p205_authorships/writer_id/p205_authors/id",
+    "owner_safe_token": "P205_AUTHORSHIP",
+    "target_safe_token": "P205_AUTHOR",
+    "label": "writer",
+    "owner_cardinality": "0..many",
+    "target_cardinality": "0..1",
+    "metadata": null
+  },
+  {
+    "relationship_id": "relationships/p205_taggings/owner_id/p205_owners/id",
+    "owner_safe_token": "P205_TAGGING",
+    "target_safe_token": "P205_OWNER",
+    "label": "owner",
+    "owner_cardinality": "0..many",
+    "target_cardinality": "0..1",
+    "metadata": null
+  }
+]

@@ -33,6 +33,18 @@ module RailsMatrix
       actual: 'composite_runtime.json',
       expected: 'rails_mmd_expected_composite_runtime.json',
       label: 'composite key'
+    },
+    'specialized_options' => {
+      command: %w[exec ruby bin/rails runner script/rails_mmd_specialized_options_runtime_oracle.rb],
+      actual: 'specialized_options_runtime.json',
+      expected: 'rails_mmd_expected_specialized_options_runtime.json',
+      label: 'specialized options'
+    },
+    'association_behavior' => {
+      command: %w[exec ruby bin/rails runner script/rails_mmd_association_behavior_runtime_oracle.rb],
+      actual: 'association_behavior_runtime.json',
+      expected: 'rails_mmd_expected_association_behavior_runtime.json',
+      label: 'association behavior'
     }
   }.freeze
 
@@ -40,6 +52,10 @@ module RailsMatrix
     'composite_keys' => {
       script: 'docs/p2/04-composite-keys/probes/composite_habtm_probe.rb',
       label: 'composite HABTM'
+    },
+    'association_behavior' => {
+      script: 'docs/p2/07-association-behavior-metadata/probes/behavior_options_probe.rb',
+      label: 'association behavior options'
     }
   }.freeze
 
@@ -458,9 +474,73 @@ module RailsMatrix
       script = root.join(probe.fetch(:script))
       result = capture_bundle(app_root, pair, ['exec', 'ruby', script.to_s])
       verify_result(result, pair, "#{probe.fetch(:label)} probe")
-      validate_composite_habtm_probe(JSON.parse(json_object(result.first)), pair)
+      validate_pair_probe(JSON.parse(json_object(result.first)), pair, family)
     rescue JSON::ParserError => e
       raise VerificationError, "#{pair.name} published invalid #{probe.fetch(:label)} probe: #{e.message}"
+    end
+
+    def validate_pair_probe(payload, pair, family)
+      return validate_composite_habtm_probe(payload, pair) if family == 'composite_keys'
+      return validate_association_behavior_probe(payload, pair) if family == 'association_behavior'
+
+      raise VerificationError, "#{pair.name} unexpected pair probe for #{family}"
+    end
+
+    def validate_association_behavior_probe(payload, pair)
+      locked_rails_version = LOCKED_RAILS_VERSIONS.fetch(pair.rails_series)
+      actual_rails_version = payload.fetch('rails_version')
+      raise VerificationError, "#{pair.name} association behavior probe did not match expectation" unless actual_rails_version == locked_rails_version
+
+      expected = {
+        'direct.belongs_to.proposed_public_declaration.association_name' => 'account',
+        'direct.belongs_to.proposed_public_declaration.association_macro' => 'belongs_to',
+        'direct.belongs_to.proposed_public_declaration.dependent.action' => 'delete',
+        'direct.belongs_to.proposed_public_declaration.dependent.target' => 'associated_records',
+        'direct.belongs_to.proposed_public_declaration.touch.attribute' => 'members_touched_at',
+        'direct.belongs_to.proposed_public_declaration.counter_cache.column' => 'p207_members_count',
+        'direct.belongs_to.proposed_public_declaration.counter_cache.active' => true,
+        'direct.has_many.proposed_public_declaration.association_name' => 'members',
+        'direct.has_many.proposed_public_declaration.association_macro' => 'has_many',
+        'direct.has_many.proposed_public_declaration.dependent.action' => 'destroy',
+        'direct.has_many.proposed_public_declaration.dependent.target' => 'associated_records',
+        'direct.has_one.proposed_public_declaration.association_name' => 'profile',
+        'direct.has_one.proposed_public_declaration.association_macro' => 'has_one',
+        'direct.has_one.proposed_public_declaration.dependent.action' => 'nullify',
+        'direct.has_one.proposed_public_declaration.dependent.target' => 'associated_records',
+        'direct.has_one.proposed_public_declaration.touch.attribute' => 'profile_touched_at',
+        'through.has_many.proposed_public_declaration.association_name' => 'notes',
+        'through.has_many.proposed_public_declaration.association_macro' => 'has_many',
+        'through.has_many.proposed_public_declaration.dependent.action' => 'delete_all',
+        'through.has_many.proposed_public_declaration.dependent.target' => 'through_records',
+        'through.has_one.proposed_public_declaration.association_name' => 'latest_note',
+        'through.has_one.proposed_public_declaration.association_name' => 'latest_note',
+        'through.has_one.proposed_public_declaration.association_macro' => 'has_one',
+        'polymorphic.root.proposed_public_declaration.dependent.action' => 'destroy',
+        'polymorphic.root.proposed_public_declaration.dependent.target' => 'associated_records',
+        'polymorphic.inverse.proposed_public_declaration.dependent.action' => 'nullify',
+        'polymorphic.inverse.proposed_public_declaration.dependent.target' => 'associated_records',
+        'delegated_type.root.proposed_public_declaration.dependent.action' => 'destroy',
+        'delegated_type.root.proposed_public_declaration.dependent.target' => 'associated_records',
+        'delegated_type.inverse.proposed_public_declaration.dependent.action' => 'nullify',
+        'delegated_type.inverse.proposed_public_declaration.dependent.target' => 'associated_records',
+        'inverse_counter_naming_only.has_many.proposed_public_declaration' => nil,
+        'inverse_counter_naming_only.belongs_to.proposed_public_declaration' => nil,
+        'inverse_counter_naming_only.belongs_to.options.counter_cache' => nil,
+        'habtm.proposed_public_declaration' => nil
+      }
+
+      actual = {}.tap do |projection|
+        expected.each_key do |key|
+          parts = key.split('.')
+          projection[key] = payload.dig(*parts)
+        end
+      end
+
+      raise VerificationError,
+            "#{pair.name} association behavior options probe did not match expectation\n" \
+            "expected: #{JSON.generate(expected)}\nactual: #{JSON.generate(actual)}" unless actual == expected
+    rescue KeyError, TypeError, NoMethodError
+      raise VerificationError, "#{pair.name} association behavior options probe did not match expectation"
     end
 
     def json_object(output)

@@ -1,0 +1,133 @@
+{
+  "rails_version": "7.2.3.1",
+  "direct_primary_key": {
+    "belongs_to": {
+      "foreign_key": [
+        "account_code"
+      ],
+      "referenced_key": [
+        "external_code"
+      ],
+      "loaded": true
+    },
+    "has_many": {
+      "foreign_key": [
+        "account_code"
+      ],
+      "referenced_key": [
+        "external_code"
+      ],
+      "loaded_ids": [
+        1
+      ]
+    },
+    "has_one": {
+      "foreign_key": [
+        "account_code"
+      ],
+      "referenced_key": [
+        "external_code"
+      ],
+      "loaded_id": 1
+    },
+    "composite_belongs_to": {
+      "foreign_key": [
+        "account_tenant_code",
+        "account_local_code"
+      ],
+      "referenced_key": [
+        "tenant_code",
+        "local_code"
+      ],
+      "loaded": true
+    },
+    "composite_has_many": {
+      "foreign_key": [
+        "account_tenant_code",
+        "account_local_code"
+      ],
+      "referenced_key": [
+        "tenant_code",
+        "local_code"
+      ],
+      "loaded_ids": [
+        1
+      ]
+    },
+    "composite_has_one": {
+      "foreign_key": [
+        "account_tenant_code",
+        "account_local_code"
+      ],
+      "referenced_key": [
+        "tenant_code",
+        "local_code"
+      ],
+      "loaded_id": 1
+    }
+  },
+  "explicit_source": {
+    "source_name": "writer",
+    "target_class": "P205Author",
+    "chain": [
+      "contributors",
+      "authorships"
+    ]
+  },
+  "source_type": {
+    "source_name": "taggable",
+    "source_polymorphic": true,
+    "source_type": "P205Post",
+    "target_class": "P205Post",
+    "foreign_key": [
+      "taggable_ref"
+    ],
+    "foreign_type": "taggable_kind",
+    "referenced_key": [
+      "slug"
+    ],
+    "chain": [
+      "articles",
+      "taggings"
+    ]
+  },
+  "specialized_as": {
+    "interface": "record",
+    "root_foreign_key": [
+      "record_ref"
+    ],
+    "root_foreign_type": "record_kind",
+    "root_referenced_key": [
+      "external_code"
+    ],
+    "inverse_foreign_key": [
+      "record_ref"
+    ],
+    "inverse_foreign_type": "record_kind",
+    "inverse_referenced_key": [
+      "external_code"
+    ],
+    "has_one_foreign_key": [
+      "record_ref"
+    ],
+    "has_one_foreign_type": "record_kind",
+    "has_one_referenced_key": [
+      "external_code"
+    ],
+    "chain": [
+      "documents"
+    ]
+  },
+  "delegated_type": {
+    "types": [
+      "P205Owner"
+    ],
+    "root_foreign_key": [
+      "record_ref"
+    ],
+    "root_foreign_type": "record_kind",
+    "root_referenced_key": [
+      "external_code"
+    ]
+  }
+}

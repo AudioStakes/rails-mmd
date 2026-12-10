@@ -18,6 +18,7 @@ group :development, :test do
   gem 'rubocop-performance', require: false
   gem 'rubocop-rake', require: false
   gem 'rubocop-rspec', require: false
+  gem 'ruby-lsp', '~> 0.26.10', require: false
   gem 'simplecov', require: false
   gem 'undercover', require: false
 end

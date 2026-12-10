@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "scope": "domain",
+  "domain_id": "core",
+  "diagnostics": [
+    {
+      "diagnostic_id": "diag_0897c36dda1d956d",
+      "code": "ASSOCIATION_JOIN_TABLE_INVALID",
+      "severity": "warning",
+      "phase": "relationship_build",
+      "scope": "relationship",
+      "subject_id": "p207_authors.tags",
+      "message": "P207Author.tags omitted: association_join_table_invalid",
+      "metadata": {
+        "domain_id": "core",
+        "owner_constant": "P207Author",
+        "association_name": "tags",
+        "target_constant": "P207Tag",
+        "join_table": "p207_authors_tags",
+        "reason": "join_column_missing"
+      },
+      "artifact_refs": [],
+      "remediation": null
+    },
+    {
+      "diagnostic_id": "diag_08d747a9252e42cc",
+      "code": "ASSOCIATION_KEY_COLUMN_MISSING",
+      "severity": "warning",
+      "phase": "relationship_build",
+      "scope": "relationship",
+      "subject_id": "p207_accounts.members",
+      "message": "P207Account.members omitted: association_key_column_missing",
+      "metadata": {
+        "domain_id": "core",
+        "owner_constant": "P207Account",
+        "association_name": "members",
+        "target_constant": "P207Member"
+      },
+      "artifact_refs": [],
+      "remediation": null
+    },
+    {
+      "diagnostic_id": "diag_cd2e16371cb522ee",
+      "code": "ASSOCIATION_KEY_COLUMN_MISSING",
+      "severity": "warning",
+      "phase": "relationship_build",
+      "scope": "relationship",
+      "subject_id": "p207_accounts.profile",
+      "message": "P207Account.profile omitted: association_key_column_missing",
+      "metadata": {
+        "domain_id": "core",
+        "owner_constant": "P207Account",
+        "association_name": "profile",
+        "target_constant": "P207Profile"
+      },
+      "artifact_refs": [],
+      "remediation": null
+    },
+    {
+      "diagnostic_id": "diag_75a3f7cce4392f6e",
+      "code": "ASSOCIATION_KEY_COLUMN_MISSING",
+      "severity": "warning",
+      "phase": "relationship_build",
+      "scope": "relationship",
+      "subject_id": "p207_members.notes",
+      "message": "P207Member.notes omitted: association_key_column_missing",
+      "metadata": {
+        "domain_id": "core",
+        "owner_constant": "P207Member",
+        "association_name": "notes",
+        "target_constant": "P207Note"
+      },
+      "artifact_refs": [],
+      "remediation": null
+    },
+    {
+      "diagnostic_id": "diag_0985c964fdb15180",
+      "code": "ASSOCIATION_MACRO_OMITTED",
+      "severity": "warning",
+      "phase": "relationship_build",
+      "scope": "relationship",
+      "subject_id": "p207_accounts.latest_note",
+      "message": "P207Account.latest_note omitted: association_macro_omitted",
+      "metadata": {
+        "domain_id": "core",
+        "owner_constant": "P207Account",
+        "association_name": "latest_note",
+        "association_macro": "has_one"
+      },
+      "artifact_refs": [],
+      "remediation": null
+    },
+    {
+      "diagnostic_id": "diag_19fb407f97ce2b97",
+      "code": "ASSOCIATION_MACRO_OMITTED",
+      "severity": "warning",
+      "phase": "relationship_build",
+      "scope": "relationship",
+      "subject_id": "p207_accounts.notes",
+      "message": "P207Account.notes omitted: association_macro_omitted",
+      "metadata": {
+        "domain_id": "core",
+        "owner_constant": "P207Account",
+        "association_name": "notes",
+        "association_macro": "has_many"
+      },
+      "artifact_refs": [],
+      "remediation": null
+    },
+    {
+      "diagnostic_id": "diag_0ecc2b2e46d9abca",
+      "code": "SAFE_TOKEN_COLLISION",
+      "severity": "warning",
+      "phase": "tokenization",
+      "scope": "artifact",
+      "subject_id": "class:core:attribute:ACCOUNT_ID",
+      "message": "Safe-token collision resolved for ACCOUNT_ID",
+      "metadata": {
+        "artifact_kind": "class",
+        "domain_id": "core",
+        "token_kind": "attribute",
+        "base_safe_token": "ACCOUNT_ID",
+        "collision_subject_count": 3,
+        "resolved": true
+      },
+      "artifact_refs": [],
+      "remediation": null
+    },
+    {
+      "diagnostic_id": "diag_cbf5aa4f848add6e",
+      "code": "SAFE_TOKEN_COLLISION",
+      "severity": "warning",
+      "phase": "tokenization",
+      "scope": "artifact",
+      "subject_id": "class:core:attribute:ID",
+      "message": "Safe-token collision resolved for ID",
+      "metadata": {
+        "artifact_kind": "class",
+        "domain_id": "core",
+        "token_kind": "attribute",
+        "base_safe_token": "ID",
+        "collision_subject_count": 12,
+        "resolved": true
+      },
+      "artifact_refs": [],
+      "remediation": null
+    },
+    {
+      "diagnostic_id": "diag_21d677cd2b4e81da",
+      "code": "SAFE_TOKEN_COLLISION",
+      "severity": "warning",
+      "phase": "tokenization",
+      "scope": "artifact",
+      "subject_id": "class:core:relationship:ACCOUNT",
+      "message": "Safe-token collision resolved for ACCOUNT",
+      "metadata": {
+        "artifact_kind": "class",
+        "domain_id": "core",
+        "token_kind": "relationship",
+        "base_safe_token": "ACCOUNT",
+        "collision_subject_count": 3,
+        "resolved": true
+      },
+      "artifact_refs": [],
+      "remediation": null
+    },
+    {
+      "diagnostic_id": "diag_37ad94f196eafea5",
+      "code": "SAFE_TOKEN_COLLISION",
+      "severity": "warning",
+      "phase": "tokenization",
+      "scope": "artifact",
+      "subject_id": "er:core:attribute:ACCOUNT_ID",
+      "message": "Safe-token collision resolved for ACCOUNT_ID",
+      "metadata": {
+        "artifact_kind": "er",
+        "domain_id": "core",
+        "token_kind": "attribute",
+        "base_safe_token": "ACCOUNT_ID",
+        "collision_subject_count": 3,
+        "resolved": true
+      },
+      "artifact_refs": [],
+      "remediation": null
+    },
+    {
+      "diagnostic_id": "diag_24d81691e0af50e4",
+      "code": "SAFE_TOKEN_COLLISION",
+      "severity": "warning",
+      "phase": "tokenization",
+      "scope": "artifact",
+      "subject_id": "er:core:attribute:ID",
+      "message": "Safe-token collision resolved for ID",
+      "metadata": {
+        "artifact_kind": "er",
+        "domain_id": "core",
+        "token_kind": "attribute",
+        "base_safe_token": "ID",
+        "collision_subject_count": 12,
+        "resolved": true
+      },
+      "artifact_refs": [],
+      "remediation": null
+    },
+    {
+      "diagnostic_id": "diag_40037d6afb1b6687",
+      "code": "SAFE_TOKEN_COLLISION",
+      "severity": "warning",
+      "phase": "tokenization",
+      "scope": "artifact",
+      "subject_id": "er:core:relationship:ACCOUNT",
+      "message": "Safe-token collision resolved for ACCOUNT",
+      "metadata": {
+        "artifact_kind": "er",
+        "domain_id": "core",
+        "token_kind": "relationship",
+        "base_safe_token": "ACCOUNT",
+        "collision_subject_count": 3,
+        "resolved": true
+      },
+      "artifact_refs": [],
+      "remediation": null
+    }
+  ],
+  "digest_sha256": "159dcbdfa4b4e750f60346765994360cac02ff18c1a7bf21a6c9e4f0857ea5a1"
+}

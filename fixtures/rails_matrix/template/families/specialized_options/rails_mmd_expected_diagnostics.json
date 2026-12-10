@@ -1,0 +1,208 @@
+[
+  {
+    "code": "ASSOCIATION_MACRO_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_owners.articles",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Owner",
+      "association_name": "articles",
+      "association_macro": "has_many"
+    }
+  },
+  {
+    "code": "ASSOCIATION_MACRO_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_publications.contributors",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Publication",
+      "association_name": "contributors",
+      "association_macro": "has_many"
+    }
+  },
+  {
+    "code": "ASSOCIATION_NON_PRIMARY_KEY_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_accounts.members_by_code",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Account",
+      "association_name": "members_by_[REDACTED]",
+      "target_constant": "P205Member"
+    }
+  },
+  {
+    "code": "ASSOCIATION_NON_PRIMARY_KEY_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_accounts.members_by_tuple",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Account",
+      "association_name": "members_by_tuple",
+      "target_constant": "P205Member"
+    }
+  },
+  {
+    "code": "ASSOCIATION_NON_PRIMARY_KEY_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_accounts.primary_member_by_code",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Account",
+      "association_name": "primary_member_by_[REDACTED]",
+      "target_constant": "P205Member"
+    }
+  },
+  {
+    "code": "ASSOCIATION_NON_PRIMARY_KEY_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_accounts.primary_member_by_tuple",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Account",
+      "association_name": "primary_member_by_tuple",
+      "target_constant": "P205Member"
+    }
+  },
+  {
+    "code": "ASSOCIATION_NON_PRIMARY_KEY_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_members.account_by_code",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Member",
+      "association_name": "account_by_[REDACTED]",
+      "target_constant": "P205Account"
+    }
+  },
+  {
+    "code": "ASSOCIATION_NON_PRIMARY_KEY_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_members.account_by_tuple",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Member",
+      "association_name": "account_by_tuple",
+      "target_constant": "P205Account"
+    }
+  },
+  {
+    "code": "ASSOCIATION_POLYMORPHIC_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_assets.record",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Asset",
+      "association_name": "record"
+    }
+  },
+  {
+    "code": "ASSOCIATION_POLYMORPHIC_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_entries.record",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Entry",
+      "association_name": "record"
+    }
+  },
+  {
+    "code": "ASSOCIATION_POLYMORPHIC_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_owners.documents",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Owner",
+      "association_name": "documents"
+    }
+  },
+  {
+    "code": "ASSOCIATION_POLYMORPHIC_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_owners.primary_document",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Owner",
+      "association_name": "primary_document"
+    }
+  },
+  {
+    "code": "ASSOCIATION_POLYMORPHIC_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_posts.taggings",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Post",
+      "association_name": "taggings"
+    }
+  },
+  {
+    "code": "ASSOCIATION_POLYMORPHIC_OMITTED",
+    "severity": "warning",
+    "phase": "relationship_build",
+    "scope": "relationship",
+    "subject_id": "p205_taggings.taggable",
+    "metadata": {
+      "domain_id": "core",
+      "owner_constant": "P205Tagging",
+      "association_name": "taggable"
+    }
+  },
+  {
+    "code": "SAFE_TOKEN_COLLISION",
+    "severity": "warning",
+    "phase": "tokenization",
+    "scope": "artifact",
+    "subject_id": "class:core:attribute:ID",
+    "metadata": {
+      "artifact_kind": "class",
+      "domain_id": "core",
+      "token_kind": "attribute",
+      "base_safe_token": "ID",
+      "collision_subject_count": 10,
+      "resolved": true
+    }
+  },
+  {
+    "code": "SAFE_TOKEN_COLLISION",
+    "severity": "warning",
+    "phase": "tokenization",
+    "scope": "artifact",
+    "subject_id": "er:core:attribute:ID",
+    "metadata": {
+      "artifact_kind": "er",
+      "domain_id": "core",
+      "token_kind": "attribute",
+      "base_safe_token": "ID",
+      "collision_subject_count": 10,
+      "resolved": true
+    }
+  }
+]

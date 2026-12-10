@@ -186,6 +186,10 @@ RSpec.describe RailsMmd::HookChecks do
     pre_commit_commands.fetch('setup-drift-routing')
   end
 
+  def ruby_version_smoke_command
+    pre_commit_commands.fetch('ruby-version-smoke')
+  end
+
   it 'fails before repair when a staged file also has unstaged changes' do
     in_git_repository do
       commit_example_file
@@ -261,6 +265,18 @@ RSpec.describe RailsMmd::HookChecks do
       'README.md',
       'docs/**/*.md'
     )
+  end
+
+  it 'runs the Ruby version smoke check when the selected Ruby or bundle changes' do
+    expect(ruby_version_smoke_command.fetch('glob')).to contain_exactly(
+      '.ruby-version',
+      'Gemfile',
+      'Gemfile.lock'
+    )
+  end
+
+  it 'includes Ruby LSP in the Ruby version smoke check' do
+    expect(ruby_version_smoke_command.fetch('run')).to include('bundle exec ruby-lsp --version')
   end
 
   it 'separates RuboCop options from staged file arguments' do

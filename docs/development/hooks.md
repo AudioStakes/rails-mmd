@@ -26,8 +26,8 @@ tracked file, and the hook does not run `git add` or enable Lefthook
 `stage_fixed`.
 
 Dependency/setup files have their own route. `Gemfile`, `Gemfile.lock`, and
-`*.gemspec` run `bundle check` and Bundler Audit. `.ruby-version` runs only Ruby
-and CLI version smoke checks.
+`*.gemspec` run `bundle check` and Bundler Audit. `Gemfile`, `Gemfile.lock`, and
+`.ruby-version` also run Ruby, Ruby LSP, and CLI version smoke checks.
 
 RuboCop, RSpec, SimpleCov, and Undercover config files run the relevant
 read-only fallback tasks. Schema, fixture, and setup documentation globs run

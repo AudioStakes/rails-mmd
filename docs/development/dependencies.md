@@ -40,3 +40,4 @@ and must not be gemspec runtime dependencies:
 - `rubocop-packaging`
 - `bundler-audit`
 - `lefthook`
+- `ruby-lsp`

@@ -80,6 +80,8 @@ serena --help
 test -f .serena/project.yml
 grep -Fx 'project_name: "rails-mmd"' .serena/project.yml
 grep -Fx -- '- ruby' .serena/project.yml
+bundle exec ruby-lsp --version
+serena project health-check .
 serena project index
 ```
 
@@ -99,8 +101,25 @@ asdf install ruby 4.0.6
 ASDF_RUBY_VERSION=4.0.6 asdf exec ruby -v
 ```
 
+The Codex MCP launch environment must place the version-manager shims before
+`/usr/bin`; otherwise Serena can start macOS system Ruby even when the requested
+asdf Ruby is installed. When generated setup inherits the wrong path order, add
+a user-local environment override using absolute paths (TOML does not expand
+`~`), then restart Codex:
+
+```toml
+[mcp_servers.serena.env]
+PATH = "/absolute/path/to/.asdf/shims:/absolute/path/to/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+```
+
+`ruby-lsp` is a locked development dependency. After changing `.ruby-version`,
+run `bundle install`; the `ruby-version-smoke` pre-commit check verifies that the
+locked language server is executable under the selected Ruby before accepting
+the toolchain change.
+
 If Serena still falls back to system Ruby or the Ruby language server terminates,
-record that as local environment evidence in the relevant PR.
+run `bundle exec ruby-lsp --version` first. Record the failing command, selected
+Ruby version, and first relevant Serena health-check error in the relevant PR.
 
 When checking Serena ignore behavior with `serena project is_ignored_path`,
 create disposable files first. Serena reports paths that do not exist as not

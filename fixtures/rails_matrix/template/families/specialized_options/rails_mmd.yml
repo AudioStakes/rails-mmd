@@ -1,0 +1,22 @@
+# frozen_string_literal: true
+
+version: 1
+domains:
+  core:
+    include_models:
+      - P205Account
+      - P205Author
+      - P205Authorship
+      - P205Asset
+      - P205Entry
+      - P205Member
+      - P205Owner
+      - P205Post
+      - P205Publication
+      - P205Tagging
+    exclude_models: []
+output:
+  directory: tmp/rails_mmd
+  format: both
+  attributes: keys
+  direction: LR

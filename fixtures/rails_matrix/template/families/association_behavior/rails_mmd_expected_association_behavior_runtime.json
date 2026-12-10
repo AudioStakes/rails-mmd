@@ -1,0 +1,58 @@
+{
+  "rails_version": "7.2.3.1",
+  "direct": {
+    "belongs_to": {
+      "macro": "belongs_to",
+      "class_name": "P207Account",
+      "name": "account",
+      "polymorphic": null,
+      "options": {
+        "dependent": "delete",
+        "touch": "members_touched_at",
+        "counter_cache": {
+          "active": true,
+          "column": null
+        }
+      }
+    },
+    "has_many": {
+      "macro": "has_many",
+      "class_name": "P207Member",
+      "name": "members",
+      "polymorphic": null,
+      "options": {
+        "dependent": "destroy"
+      }
+    },
+    "has_one": {
+      "macro": "has_one",
+      "class_name": "P207Profile",
+      "name": "profile",
+      "polymorphic": null,
+      "options": {
+        "dependent": "nullify",
+        "touch": "profile_touched_at"
+      }
+    }
+  },
+  "through": {
+    "has_many": {
+      "macro": "has_many",
+      "class_name": "P207Note",
+      "name": "notes",
+      "polymorphic": null,
+      "options": {
+        "dependent": "delete_all"
+      }
+    },
+    "has_one": {
+      "macro": "has_one",
+      "class_name": "P207Note",
+      "name": "latest_note",
+      "polymorphic": null,
+      "options": {
+        "dependent": "destroy"
+      }
+    }
+  }
+}

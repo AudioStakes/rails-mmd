@@ -1,0 +1,239 @@
+{
+  "schema_version": 4,
+  "artifact_kind": "er",
+  "domain_id": "core",
+  "direction": "LR",
+  "entities": [
+    {
+      "entity_id": "entities/p205_accounts",
+      "entity_kind": "physical",
+      "safe_token": "P205_ACCOUNT",
+      "label": "P205Account",
+      "attributes": [
+        {
+          "attribute_id": "entities/p205_accounts/attributes/id",
+          "safe_token": "ID_H8A7662F127FE",
+          "label": "id",
+          "type": "integer",
+          "key_marker": "PK"
+        }
+      ]
+    },
+    {
+      "entity_id": "entities/p205_assets",
+      "entity_kind": "physical",
+      "safe_token": "P205_ASSET",
+      "label": "P205Asset",
+      "attributes": [
+        {
+          "attribute_id": "entities/p205_assets/attributes/id",
+          "safe_token": "ID_HDC4138B8BE51",
+          "label": "id",
+          "type": "integer",
+          "key_marker": "PK"
+        }
+      ]
+    },
+    {
+      "entity_id": "entities/p205_authors",
+      "entity_kind": "physical",
+      "safe_token": "P205_AUTHOR",
+      "label": "P205Author",
+      "attributes": [
+        {
+          "attribute_id": "entities/p205_authors/attributes/id",
+          "safe_token": "ID_H455B9E1E575F",
+          "label": "id",
+          "type": "integer",
+          "key_marker": "PK"
+        }
+      ]
+    },
+    {
+      "entity_id": "entities/p205_authorships",
+      "entity_kind": "physical",
+      "safe_token": "P205_AUTHORSHIP",
+      "label": "P205Authorship",
+      "attributes": [
+        {
+          "attribute_id": "entities/p205_authorships/attributes/id",
+          "safe_token": "ID_HEC7FD9C9F4BC",
+          "label": "id",
+          "type": "integer",
+          "key_marker": "PK"
+        },
+        {
+          "attribute_id": "entities/p205_authorships/attributes/publication_id",
+          "safe_token": "PUBLICATION_ID",
+          "label": "publication_id",
+          "type": "integer",
+          "key_marker": "FK"
+        },
+        {
+          "attribute_id": "entities/p205_authorships/attributes/writer_id",
+          "safe_token": "WRITER_ID",
+          "label": "writer_id",
+          "type": "integer",
+          "key_marker": "FK"
+        }
+      ]
+    },
+    {
+      "entity_id": "entities/p205_entries",
+      "entity_kind": "physical",
+      "safe_token": "P205_ENTRY",
+      "label": "P205Entry",
+      "attributes": [
+        {
+          "attribute_id": "entities/p205_entries/attributes/id",
+          "safe_token": "ID_H605EB37EB137",
+          "label": "id",
+          "type": "integer",
+          "key_marker": "PK"
+        }
+      ]
+    },
+    {
+      "entity_id": "entities/p205_members",
+      "entity_kind": "physical",
+      "safe_token": "P205_MEMBER",
+      "label": "P205Member",
+      "attributes": [
+        {
+          "attribute_id": "entities/p205_members/attributes/id",
+          "safe_token": "ID_H1E8BC78BA1D5",
+          "label": "id",
+          "type": "integer",
+          "key_marker": "PK"
+        }
+      ]
+    },
+    {
+      "entity_id": "entities/p205_owners",
+      "entity_kind": "physical",
+      "safe_token": "P205_OWNER",
+      "label": "P205Owner",
+      "attributes": [
+        {
+          "attribute_id": "entities/p205_owners/attributes/id",
+          "safe_token": "ID_HDA4B42C6F574",
+          "label": "id",
+          "type": "integer",
+          "key_marker": "PK"
+        }
+      ]
+    },
+    {
+      "entity_id": "entities/p205_posts",
+      "entity_kind": "physical",
+      "safe_token": "P205_POST",
+      "label": "P205Post",
+      "attributes": [
+        {
+          "attribute_id": "entities/p205_posts/attributes/id",
+          "safe_token": "ID_H69AA4E8844B1",
+          "label": "id",
+          "type": "integer",
+          "key_marker": "PK"
+        }
+      ]
+    },
+    {
+      "entity_id": "entities/p205_publications",
+      "entity_kind": "physical",
+      "safe_token": "P205_PUBLICATION",
+      "label": "P205Publication",
+      "attributes": [
+        {
+          "attribute_id": "entities/p205_publications/attributes/id",
+          "safe_token": "ID_H10F098B787BF",
+          "label": "id",
+          "type": "integer",
+          "key_marker": "PK"
+        }
+      ]
+    },
+    {
+      "entity_id": "entities/p205_taggings",
+      "entity_kind": "physical",
+      "safe_token": "P205_TAGGING",
+      "label": "P205Tagging",
+      "attributes": [
+        {
+          "attribute_id": "entities/p205_taggings/attributes/id",
+          "safe_token": "ID_H06DBEB3DB417",
+          "label": "id",
+          "type": "integer",
+          "key_marker": "PK"
+        },
+        {
+          "attribute_id": "entities/p205_taggings/attributes/owner_id",
+          "safe_token": "OWNER_ID",
+          "label": "owner_id",
+          "type": "integer",
+          "key_marker": "FK"
+        }
+      ]
+    }
+  ],
+  "inheritances": [],
+  "relationships": [
+    {
+      "relationship_id": "relationships/p205_authorships/publication_id/p205_publications/id",
+      "safe_token": "PUBLICATION",
+      "owner_safe_token": "P205_AUTHORSHIP",
+      "target_safe_token": "P205_PUBLICATION",
+      "label": "publication",
+      "owner_cardinality": "0..many",
+      "target_cardinality": "0..1",
+      "er_left_marker": "}o",
+      "er_right_marker": "o|",
+      "class_owner_multiplicity": "0..*",
+      "class_target_multiplicity": "0..1"
+    },
+    {
+      "relationship_id": "relationships/p205_authorships/writer_id/p205_authors/id",
+      "safe_token": "WRITER",
+      "owner_safe_token": "P205_AUTHORSHIP",
+      "target_safe_token": "P205_AUTHOR",
+      "label": "writer",
+      "owner_cardinality": "0..many",
+      "target_cardinality": "0..1",
+      "er_left_marker": "}o",
+      "er_right_marker": "o|",
+      "class_owner_multiplicity": "0..*",
+      "class_target_multiplicity": "0..1"
+    },
+    {
+      "relationship_id": "relationships/p205_taggings/owner_id/p205_owners/id",
+      "safe_token": "OWNER",
+      "owner_safe_token": "P205_TAGGING",
+      "target_safe_token": "P205_OWNER",
+      "label": "owner",
+      "owner_cardinality": "0..many",
+      "target_cardinality": "0..1",
+      "er_left_marker": "}o",
+      "er_right_marker": "o|",
+      "class_owner_multiplicity": "0..*",
+      "class_target_multiplicity": "0..1"
+    }
+  ],
+  "comments": [],
+  "diagnostic_ids": [
+    "diag_140b8e64a97c1a24",
+    "diag_290f24217b730b83",
+    "diag_3ff2dc4e7c3e2541",
+    "diag_553297a468ad198a",
+    "diag_5dfa933141f58a9f",
+    "diag_6612b3cc311f714e",
+    "diag_7821b58a236318c6",
+    "diag_79f3f34b9fc35dcb",
+    "diag_7dc2855a3dc760fe",
+    "diag_983d7b5ffc8e38dc",
+    "diag_a1df5442b9dd10e8",
+    "diag_dec5e34d1c0b11fa",
+    "diag_ebb12acfd551d8c6",
+    "diag_fa7258068c6b5ee9"
+  ],
+  "digest_sha256": "b6afd7aef267f9af29050dc96c8b8f0d351a68b2141a8402f60fd0c9102880b0"
+}

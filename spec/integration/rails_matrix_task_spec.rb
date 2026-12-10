@@ -190,6 +190,122 @@ RSpec.describe 'the Rails compatibility matrix Rake command' do
     fake_generated_app_asdf(expected_composite_runtime: '[{"ruby_constant":"Wrong"}]')
   end
 
+  def missing_expected_specialized_options_runtime_asdf
+    fake_generated_app_asdf(expected_specialized_options_runtime: nil)
+  end
+
+  def malformed_specialized_options_runtime_asdf
+    fake_generated_app_asdf(actual_specialized_options_runtime: '{not-json')
+  end
+
+  def mismatched_expected_specialized_options_runtime_asdf
+    fake_generated_app_asdf(expected_specialized_options_runtime: '[{"ruby_constant":"Wrong"}]')
+  end
+
+  def missing_expected_association_behavior_runtime_asdf
+    fake_generated_app_asdf(expected_association_behavior_runtime: nil)
+  end
+
+  def malformed_association_behavior_runtime_asdf
+    fake_generated_app_asdf(actual_association_behavior_runtime: '{not-json')
+  end
+
+  def mismatched_expected_association_behavior_runtime_asdf
+    fake_generated_app_asdf(expected_association_behavior_runtime: '[{"ruby_constant":"Wrong"}]')
+  end
+
+  def association_behavior_probe_payload(rails_version: '8.1.3')
+    {
+      'rails_version' => rails_version,
+      'direct' => {
+        'belongs_to' => {
+          'proposed_public_declaration' => {
+            'association_name' => 'account',
+            'association_macro' => 'belongs_to',
+            'dependent' => { 'action' => 'delete', 'target' => 'associated_records' },
+            'touch' => { 'attribute' => 'members_touched_at' },
+            'counter_cache' => { 'column' => 'members_count', 'active' => true }
+          }
+        },
+        'has_many' => {
+          'proposed_public_declaration' => {
+            'association_name' => 'members',
+            'association_macro' => 'has_many',
+            'dependent' => { 'action' => 'destroy', 'target' => 'associated_records' }
+          }
+        },
+        'has_one' => {
+          'proposed_public_declaration' => {
+            'association_name' => 'profile',
+            'association_macro' => 'has_one',
+            'dependent' => { 'action' => 'nullify', 'target' => 'associated_records' },
+            'touch' => { 'attribute' => 'profile_touched_at' }
+          }
+        }
+      },
+      'through' => {
+        'has_many' => {
+          'proposed_public_declaration' => {
+            'association_name' => 'notes',
+            'association_macro' => 'has_many',
+            'dependent' => { 'action' => 'delete_all', 'target' => 'through_records' }
+          }
+        },
+        'has_one' => {
+          'proposed_public_declaration' => {
+            'association_name' => 'latest_note',
+            'association_macro' => 'has_one',
+            'dependent' => { 'action' => 'destroy', 'target' => 'associated_records' }
+          }
+        }
+      },
+      'polymorphic' => {
+        'root' => {
+          'proposed_public_declaration' => {
+            'association_name' => 'attachable',
+            'association_macro' => 'belongs_to',
+            'dependent' => { 'action' => 'destroy', 'target' => 'associated_records' }
+          }
+        },
+        'inverse' => {
+          'proposed_public_declaration' => {
+            'association_name' => 'attachments',
+            'association_macro' => 'has_many',
+            'dependent' => { 'action' => 'nullify', 'target' => 'associated_records' }
+          }
+        }
+      },
+      'delegated_type' => {
+        'root' => {
+          'proposed_public_declaration' => {
+            'association_name' => 'entryable',
+            'association_macro' => 'belongs_to',
+            'dependent' => { 'action' => 'destroy', 'target' => 'associated_records' },
+            'counter_cache' => { 'column' => 'entries_count', 'active' => true }
+          }
+        },
+        'inverse' => {
+          'proposed_public_declaration' => {
+            'association_name' => 'entry',
+            'association_macro' => 'has_one',
+            'dependent' => { 'action' => 'nullify', 'target' => 'associated_records' }
+          }
+        }
+      },
+      'inverse_counter_naming_only' => {
+        'has_many' => { 'proposed_public_declaration' => nil },
+        'belongs_to' => { 'proposed_public_declaration' => nil }
+      },
+      'habtm' => { 'proposed_public_declaration' => nil }
+    }
+  end
+
+  def failing_association_behavior_probe_asdf
+    payload = association_behavior_probe_payload
+    payload['direct']['belongs_to'].merge!('proposed_public_declaration' => nil)
+    fake_generated_app_asdf(actual_association_behavior_probe: payload)
+  end
+
   def failing_composite_habtm_probe_asdf
     fake_generated_app_asdf(
       composite_habtm_probe: {
@@ -237,6 +353,11 @@ RSpec.describe 'the Rails compatibility matrix Rake command' do
     actual_delegated_runtime: '[]',
     expected_composite_runtime: '[]',
     actual_composite_runtime: '[]',
+    expected_specialized_options_runtime: '[]',
+    actual_specialized_options_runtime: '[]',
+    expected_association_behavior_runtime: '[]',
+    actual_association_behavior_runtime: '[]',
+    actual_association_behavior_probe: association_behavior_probe_payload,
     composite_habtm_probe: {
       rails_version: '8.1.3',
       book_sql_has_full_owner_tuple: false,
@@ -259,12 +380,21 @@ RSpec.describe 'the Rails compatibility matrix Rake command' do
         *"exec ruby bin/rails runner script/rails_mmd_composite_runtime_oracle.rb"*)
           mkdir -p tmp/rails_mmd
 #{write_file_shell('tmp/rails_mmd/composite_runtime.json', actual_composite_runtime)}          exit 0 ;;
+        *"exec ruby bin/rails runner script/rails_mmd_specialized_options_runtime_oracle.rb"*)
+          mkdir -p tmp/rails_mmd
+#{write_file_shell('tmp/rails_mmd/specialized_options_runtime.json', actual_specialized_options_runtime)}          exit 0 ;;
+        *"exec ruby bin/rails runner script/rails_mmd_association_behavior_runtime_oracle.rb"*)
+          mkdir -p tmp/rails_mmd
+#{write_file_shell('tmp/rails_mmd/association_behavior_runtime.json', actual_association_behavior_runtime)}          exit 0 ;;
         *"composite_habtm_probe.rb"*)
           printf '%s\n' '-- create_table(:p204_books, {id: false})'
           printf '%s\n' '#{JSON.generate(composite_habtm_probe)}'
           exit 0 ;;
+        *"behavior_options_probe.rb"*)
+          printf '%s\n' '#{JSON.generate(actual_association_behavior_probe)}'
+          exit 0 ;;
         *"exec rails-mmd generate"*)
-#{write_file_shell('rails_mmd_expected_diagnostics.json', expected_diagnostics)}#{write_file_shell('rails_mmd_expected_relationships.json', expected_relationships)}#{write_file_shell('rails_mmd_expected_polymorphic_groups.json', expected_polymorphic_groups)}#{write_file_shell('rails_mmd_expected_sti_entities.json', expected_sti_entities)}#{write_file_shell('rails_mmd_expected_inheritances.json', expected_inheritances)}#{write_file_shell('rails_mmd_expected_sti_runtime.json', expected_runtime)}#{write_file_shell('rails_mmd_expected_delegated_type_runtime.json', expected_delegated_runtime)}#{write_file_shell('rails_mmd_expected_composite_runtime.json', expected_composite_runtime)}#{write_file_shell('rails_mmd_expected_core_er.mmd', expected_er_mermaid)}#{write_file_shell('rails_mmd_expected_core_class.mmd', expected_class_mermaid)}          mkdir -p tmp/rails_mmd
+#{write_file_shell('rails_mmd_expected_diagnostics.json', expected_diagnostics)}#{write_file_shell('rails_mmd_expected_relationships.json', expected_relationships)}#{write_file_shell('rails_mmd_expected_polymorphic_groups.json', expected_polymorphic_groups)}#{write_file_shell('rails_mmd_expected_sti_entities.json', expected_sti_entities)}#{write_file_shell('rails_mmd_expected_inheritances.json', expected_inheritances)}#{write_file_shell('rails_mmd_expected_sti_runtime.json', expected_runtime)}#{write_file_shell('rails_mmd_expected_delegated_type_runtime.json', expected_delegated_runtime)}#{write_file_shell('rails_mmd_expected_composite_runtime.json', expected_composite_runtime)}#{write_file_shell('rails_mmd_expected_specialized_options_runtime.json', expected_specialized_options_runtime)}#{write_file_shell('rails_mmd_expected_association_behavior_runtime.json', expected_association_behavior_runtime)}#{write_file_shell('rails_mmd_expected_core_er.mmd', expected_er_mermaid)}#{write_file_shell('rails_mmd_expected_core_class.mmd', expected_class_mermaid)}          mkdir -p tmp/rails_mmd
           cp "$RAILS_MMD_TEST_ROOT/#{actual_er_plan_fixture}" tmp/rails_mmd/core.er.render_plan.json
           cp "$RAILS_MMD_TEST_ROOT/#{actual_class_plan_fixture}" tmp/rails_mmd/core.class.render_plan.json
           cp "$RAILS_MMD_TEST_ROOT/#{expected_er_plan_fixture}" rails_mmd_expected_core_er.render_plan.json
@@ -427,9 +557,97 @@ EOF
         output: include(
           'PASS ruby-4.0.6-rails-8.1 [default]',
           'PASS ruby-4.0.6-rails-8.1 [delegated_type]',
-          'PASS ruby-4.0.6-rails-8.1 [composite_keys]'
+          'PASS ruby-4.0.6-rails-8.1 [composite_keys]',
+          'PASS ruby-4.0.6-rails-8.1 [specialized_options]',
+          'PASS ruby-4.0.6-rails-8.1 [association_behavior]'
         )
       )
+    end
+  end
+
+  it 'runs the specialized-options family on a 7.2 matrix pair' do
+    with_fake_asdf(matching_fake_app_asdf) do |path|
+      result = run_matrix(
+        path: path, pair: 'ruby-4.0.6-rails-7.2', fixture_family: 'specialized_options'
+      )
+
+      expect(result).to include(success: true, output: include('PASS ruby-4.0.6-rails-7.2 [specialized_options]'))
+    end
+  end
+
+  it 'rejects a missing specialized-options runtime expectation' do
+    with_fake_asdf(missing_expected_specialized_options_runtime_asdf) do |path|
+      result = run_matrix(path: path, pair: 'ruby-4.0.6-rails-8.1', fixture_family: 'specialized_options')
+
+      expect(result).to include(
+        success: false,
+        output: include('missing or invalid expected rails_mmd_expected_specialized_options_runtime.json')
+      )
+    end
+  end
+
+  it 'rejects malformed specialized-options runtime output' do
+    with_fake_asdf(malformed_specialized_options_runtime_asdf) do |path|
+      result = run_matrix(path: path, pair: 'ruby-4.0.6-rails-8.1', fixture_family: 'specialized_options')
+
+      expect(result).to include(success: false, output: include('published invalid specialized_options_runtime.json'))
+    end
+  end
+
+  it 'rejects mismatched specialized-options runtime output' do
+    with_fake_asdf(mismatched_expected_specialized_options_runtime_asdf) do |path|
+      result = run_matrix(path: path, pair: 'ruby-4.0.6-rails-8.1', fixture_family: 'specialized_options')
+
+      expect(result).to include(success: false, output: include('specialized options runtime did not match expectation'))
+    end
+  end
+
+  it 'runs the association-behavior family on a 7.2 matrix pair' do
+    with_fake_asdf(matching_fake_app_asdf(actual_association_behavior_probe: association_behavior_probe_payload(rails_version: '7.2.3.1'))) do |path|
+      result = run_matrix(
+        path: path, pair: 'ruby-4.0.6-rails-7.2', fixture_family: 'association_behavior'
+      )
+
+      expect(result).to include(success: true, output: include('PASS ruby-4.0.6-rails-7.2 [association_behavior]'))
+    end
+  end
+
+  it 'rejects a missing association-behavior runtime expectation' do
+    with_fake_asdf(missing_expected_association_behavior_runtime_asdf) do |path|
+      result = run_matrix(
+        path: path,
+        pair: 'ruby-4.0.6-rails-8.1',
+        fixture_family: 'association_behavior'
+      )
+
+      expect(result).to include(
+        success: false,
+        output: include('missing or invalid expected rails_mmd_expected_association_behavior_runtime.json')
+      )
+    end
+  end
+
+  it 'rejects malformed association-behavior runtime output' do
+    with_fake_asdf(malformed_association_behavior_runtime_asdf) do |path|
+      result = run_matrix(
+        path: path,
+        pair: 'ruby-4.0.6-rails-8.1',
+        fixture_family: 'association_behavior'
+      )
+
+      expect(result).to include(success: false, output: include('published invalid association_behavior_runtime.json'))
+    end
+  end
+
+  it 'rejects mismatched association-behavior runtime output' do
+    with_fake_asdf(mismatched_expected_association_behavior_runtime_asdf) do |path|
+      result = run_matrix(
+        path: path,
+        pair: 'ruby-4.0.6-rails-8.1',
+        fixture_family: 'association_behavior'
+      )
+
+      expect(result).to include(success: false, output: include('association behavior runtime did not match expectation'))
     end
   end
 
@@ -478,6 +696,14 @@ EOF
       result = run_matrix(path: path, pair: 'ruby-4.0.6-rails-8.1', fixture_family: 'composite_keys')
 
       expect(result).to include(success: false, output: include('composite HABTM probe did not match expectation'))
+    end
+  end
+
+  it 'rejects an association-behavior probe with semantic mismatch' do
+    with_fake_asdf(failing_association_behavior_probe_asdf) do |path|
+      result = run_matrix(path: path, pair: 'ruby-4.0.6-rails-8.1', fixture_family: 'association_behavior')
+
+      expect(result).to include(success: false, output: include('association behavior options probe did not match expectation'))
     end
   end
 
